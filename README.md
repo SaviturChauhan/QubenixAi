@@ -5,10 +5,11 @@
 
 ---
 
-## Live Links (Deployment Placeholders)
+## Live Deployment
 
-- **Frontend (Vercel):** `https://qubenix-ims.vercel.app` *(update after deploying `client/`)*
-- **Backend API (Render):** `https://qubenix-ims-api.onrender.com/api/health` *(update after deploying `server/`)*
+- **Frontend (Vercel):** https://qubenixai-client.vercel.app
+- **Backend API Health (Render):** https://qubenix-ims-api.onrender.com/api/health
+- **GitHub Repository:** https://github.com/SaviturChauhan/QubenixAi
 - **Demo Video Walkthrough:** *(add Loom/YouTube link before final submission)*
 
 ---
@@ -116,7 +117,7 @@ internsubmission/
 ## Local Setup & Running
 
 ### Prerequisites
-- Node.js v18+ and npm
+- Node.js v20+ and npm
 - MongoDB (local `mongod` or MongoDB Atlas connection string)
 
 ### 1. Backend Setup
@@ -124,6 +125,7 @@ internsubmission/
 cd server
 cp .env.example .env
 # Edit .env with your MONGO_URI, JWT_SECRET, SEED_ADMIN_PASSWORD, and SEED_INTERN_PASSWORD
+# Note: Wrap values containing `#` in double quotes so dotenv does not treat `#` as a comment
 npm install
 npm run seed
 npm run dev
@@ -146,16 +148,13 @@ The Vite dev server starts at `http://localhost:5173`.
 
 1. **MongoDB Atlas:** Create a cluster, allow network access, and copy your `mongodb+srv://...` connection string.
 2. **Backend on Render:**
-   - Root Directory: `server`
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-   - Health Check Path: `/api/health`
-   - Env Vars: `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CLIENT_URL=https://your-vercel-app.vercel.app`, `NODE_ENV=production`
+   - Blueprint ready via `render.yaml` (or Web Service with Root Directory `server`, Build `npm install`, Start `npm start`, Health Check `/api/health`).
+   - Env Vars: `MONGO_URI` (include `/qubenix_ims` before `?`), `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CLIENT_URL=https://qubenixai-client.vercel.app`, `NODE_ENV=production`.
    - Run `npm run seed` once against your Atlas URI to populate demo data.
 3. **Frontend on Vercel:**
    - Root Directory: `client`
    - Framework Preset: `Vite`
    - Build Command: `npm run build`
    - Output Directory: `dist`
-   - Env Var: `VITE_API_URL=https://your-render-api.onrender.com/api/v1`
+   - Env Var: `VITE_API_URL=https://qubenix-ims-api.onrender.com/api/v1` (plus optional `VITE_DEMO_*` vars as `Config` type for 1-click evaluator quick-fill).
    - SPA routing is configured via `client/vercel.json`.
